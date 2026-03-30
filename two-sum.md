@@ -65,8 +65,12 @@ public class Solution {
         // Implement the solution here
     }
 
+    static bool IsCorrect(int[] result, int[] expected) {
+        return result.Length == 2 && new HashSet<int>(result).SetEquals(expected);
+    }
+
     static void Print(string label, int[] nums, int target, int[] result, int[] expected) {
-        bool pass = result.Length == 2 && result[0] == expected[0] && result[1] == expected[1];
+        bool pass = IsCorrect(result, expected);
         string status = pass ? "PASS" : "FAIL";
 
         Console.WriteLine($"{label} [{status}]");
@@ -82,13 +86,22 @@ public class Solution {
         var solution = new Solution();
 
         int[] nums1 = new int[] { 2, 7, 11, 15 };
-        Print("Example 1:", nums1, 9, solution.TwoSum(nums1, 9), new int[] { 0, 1 });
+        int target1 = 9;
+        int[] expected1 = new int[] { 0, 1 };
+        int[] result1 = solution.TwoSum(nums1, target1);
+        Print("Example 1:", nums1, target1, result1, expected1);
 
         int[] nums2 = new int[] { 3, 2, 4 };
-        Print("Example 2:", nums2, 6, solution.TwoSum(nums2, 6), new int[] { 1, 2 });
+        int target2 = 6;
+        int[] expected2 = new int[] { 1, 2 };
+        int[] result2 = solution.TwoSum(nums2, target2);
+        Print("Example 2:", nums2, target2, result2, expected2);
 
         int[] nums3 = new int[] { 3, 3 };
-        Print("Example 3:", nums3, 6, solution.TwoSum(nums3, 6), new int[] { 0, 1 });
+        int target3 = 6;
+        int[] expected3 = new int[] { 0, 1 };
+        int[] result3 = solution.TwoSum(nums3, target3);
+        Print("Example 3:", nums3, target3, result3, expected3);
     }
 }
 ```
